@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche:#0f0c1d;
+    --rosa:#e8a0b4;
+    --rosa-osc:#b5536f;
+    --papel:#fbf5ec;
+    --tinta:#3b2a33;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{min-height:100%}
+  body{
+    font-family:'Cormorant Garamond',serif;
+    background:radial-gradient(ellipse at top,#2a1f3d 0%,var(--noche) 60%);
+    color:var(--papel);
+    overflow-x:hidden;
+  }
+  #cielo{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+  /* ---------- PORTADA / SOBRE ---------- */
+  #portada{
+    position:fixed;inset:0;z-index:10;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+    transition:opacity 1.2s ease, visibility 1.2s;
+  }
+  #portada.oculta{opacity:0;visibility:hidden}
+  .para{font-family:'Dancing Script',cursive;font-size:clamp(2rem,6vw,3.2rem);color:var(--rosa);text-shadow:0 0 20px rgba(232,160,180,.4)}
+  .sobre{
+    position:relative;width:min(320px,80vw);aspect-ratio:3/2;cursor:pointer;
+    background:#e9d8c4;border-radius:6px;
+    box-shadow:0 20px 50px rgba(0,0,0,.5);
+    animation:flotar 4s ease-in-out infinite;
+  }
+  .sobre::before{ /* solapa */
+    content:"";position:absolute;top:0;left:0;right:0;height:60%;
+    background:#dcc7ae;clip-path:polygon(0 0,100% 0,50% 100%);
+    border-radius:6px 6px 0 0;
+  }
+  .sobre::after{ /* lados */
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(to top right,#e2cfb8 50%,transparent 50%) left/50% 100% no-repeat,
+               linear-gradient(to top left,#e2cfb8 50%,transparent 50%) right/50% 100% no-repeat;
+    border-radius:6px;
+  }
+  .sello{
+    position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:2;
+    width:62px;height:62px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#d0607e,var(--rosa-osc));
+    display:grid;place-items:center;font-size:1.6rem;color:#fbe3ea;
+    box-shadow:0 4px 10px rgba(0,0,0,.35), inset 0 -3px 6px rgba(0,0,0,.25);
+  }
+  .toca{font-style:italic;opacity:.7;font-size:1.1rem;letter-spacing:.05em;animation:latir 2.2s ease-in-out infinite}
+  @keyframes flotar{50%{transform:translateY(-10px) rotate(-1deg)}}
+  @keyframes latir{50%{opacity:.35}}
+
+  /* ---------- CONTENIDO ---------- */
+  main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:4rem 1.2rem 6rem;opacity:0;transition:opacity 1.5s ease .4s}
+  main.visible{opacity:1}
+
+  h1{
+    font-family:'Dancing Script',cursive;font-weight:700;text-align:center;
+    font-size:clamp(2.4rem,8vw,4rem);color:var(--rosa);margin-bottom:.4rem;
+  }
+  .sub{text-align:center;font-style:italic;opacity:.7;margin-bottom:3rem;font-size:1.15rem}
+
+  .carta{
+    background:var(--papel);color:var(--tinta);
+    padding:clamp(1.8rem,5vw,3.2rem);border-radius:4px;
+    box-shadow:0 25px 60px rgba(0,0,0,.45);
+    background-image:repeating-linear-gradient(transparent 0 34px,rgba(181,83,111,.12) 34px 35px);
+    line-height:35px;font-size:1.25rem;position:relative;
+  }
+  .carta::before{content:"";position:absolute;top:0;bottom:0;left:clamp(1rem,3vw,2rem);width:1px;background:rgba(181,83,111,.25)}
+  .carta p{margin-bottom:35px}
+  .carta .saludo{font-family:'Dancing Script',cursive;font-size:1.9rem;color:var(--rosa-osc)}
+  .carta .firma{font-family:'Dancing Script',cursive;font-size:1.8rem;text-align:right;color:var(--rosa-osc);margin:0}
+
+  .seccion{margin-top:5rem;text-align:center}
+  .seccion h2{font-family:'Dancing Script',cursive;font-size:2.4rem;color:var(--rosa);margin-bottom:2rem}
+
+  /* polaroids */
+  .galeria{display:flex;flex-wrap:wrap;justify-content:center;gap:1.8rem}
+  .polaroid{
+    background:#fff;padding:12px 12px 48px;width:min(220px,42vw);
+    box-shadow:0 12px 30px rgba(0,0,0,.45);
+    transform:rotate(var(--r,0deg));transition:transform .4s ease, box-shadow .4s;
+    position:relative;cursor:zoom-in;
+  }
+  .polaroid:hover{transform:rotate(0) scale(1.06);z-index:2;box-shadow:0 20px 45px rgba(0,0,0,.6)}
+  .polaroid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;filter:sepia(.15) saturate(.9)}
+  .polaroid span{position:absolute;left:0;right:0;bottom:12px;font-family:'Dancing Script',cursive;color:var(--tinta);font-size:1.2rem}
+  .polaroid.vacia img{display:none}
+  .polaroid.vacia::before{content:"📷";display:grid;place-items:center;aspect-ratio:1;background:#eee;font-size:2.5rem;opacity:.5}
+
+  .final{margin-top:5rem;text-align:center;font-style:italic;font-size:1.3rem;line-height:1.8;opacity:.85}
+  .final .corazon{display:inline-block;font-size:2rem;margin-top:1rem;animation:roto 3s ease-in-out infinite}
+  @keyframes roto{50%{transform:scale(1.15)}}
+
+  /* visor de foto */
+  #visor{position:fixed;inset:0;background:rgba(10,8,20,.92);display:none;place-items:center;z-index:20;cursor:zoom-out;padding:1rem}
+  #visor.abierto{display:grid}
+  #visor img{max-width:92vw;max-height:88vh;border:10px solid #fff;box-shadow:0 0 60px rgba(0,0,0,.7)}
+
+  /* botón música */
+  #musica{
+    position:fixed;bottom:1.2rem;right:1.2rem;z-index:15;
+    width:52px;height:52px;border-radius:50%;border:1px solid rgba(232,160,180,.5);
+    background:rgba(30,22,45,.8);color:var(--rosa);font-size:1.4rem;cursor:pointer;
+    display:none;backdrop-filter:blur(6px);
+  }
+  #musica.girando{animation:girar 4s linear infinite}
+  @keyframes girar{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<canvas id="cielo"></canvas>
+
+<!-- ============ PORTADA (el sobre) ============ -->
+<div id="portada">
+  <!-- ✏️ Cambia "Para ti" por su nombre si quieres -->
+  <div class="para">Para mi gordita preciosa</div>
+  <div class="sobre" id="sobre"><div class="sello">♥</div></div>
+  <div class="toca">toca el sobre</div>
+</div>
+
+<main id="contenido">
+
+  <!-- ✏️ TÍTULO -->
+  <h1>Hasta aquí llegamos</h1>
+  <p class="sub">unas últimas palabras, de mí para ti</p>
+
+  <!-- ============ LA CARTA ============
+       ✏️ ESCRIBE AQUÍ TU CARTA.
+       Cada párrafo va entre <p> y </p>. Agrega o borra párrafos como quieras. -->
+  <div class="carta">
+    <p class="saludo">Ay gordita preciosa 🥺</p>
+
+    <p>Esta carta va dirigida para ti. Gracias por todos los bellos momentos que viví a tu lado a pesar de la distancia 💕, pero lamentablemente el momento que más temía llegó, y es separarme de ti 💔. No sé cómo lo haré, porque me cuesta mucho estar sin saber de ti. Como te dije, me acostumbré a ti y no me imagino la vida sin ti.</p>
+
+    <p>Pero creo que es mejor para los dos dejarte ser feliz, porque esta relación no va para más. Lamentablemente la distancia nos ganó, y entiendo que ya no puedas más; como dice el dicho, no hay que forzar el destino 🥀.</p>
+
+    <p>Te pido que te cuides mucho 🙏, no me perdonaría si te llega a pasar algo. Hay tanta gente mala en este mundo 😔 que debes tener mucho cuidado. Y cuando vuelvas a abrir tu corazón, que sea con alguien que te valore y te respete como mereces 💗.</p>
+
+    <p>Yo veía un futuro junto a ti, siendo la madre de mis hijos, pero lamentablemente no se va a poder dar 😢. Quién sabe si algún día te vuelva a encontrar por algún lugar y podamos charlar de cómo nos fue en nuestra vida. Espero que me puedas contar muchas cosas buenas, si es que llega a pasar 🙂.</p>
+
+    <p>Te deseo lo mejor para tu vida, y espero que seas una buena profesional. Ya falta muy poco: el 2027 será tu año, ya verás 🎓✨. Sabes que siempre contarás con un amigo acá en Sullana en el que puedas confiar y que te ayude por si vienes por aquí.</p>
+
+    <p>Y quizás algún día que viaje a Lima te pueda visitar y compartir algún momento juntos, aunque sea para conversar un rato y ver cómo te ha ido 🙂🌸.</p>
+
+    <p>Me despido de ti, pero en mi corazón siempre estarás ❤️. Si vieras cómo lloro escribiendo estas palabras 😭 lo entenderías, porque me enamoré completamente de ti. Y bueno, con respecto al viaje, creo que nos haría más daño; por eso te escribo esta carta desde el fondo de mi corazón. Eres y serás siempre el amor de mi vida 💖.</p>
+
+    <p>Discúlpame si voy a bloquearte, pero necesito despegarme un poquito de ti y acostumbrarme a vivir sin un mensaje tuyo. Sé que será muy difícil, pero no me queda de otra… 😔</p>
+
+    <p>Siempre le agradeceré a Dios por ponerte en mi camino y por hacerme el hombre más feliz 🙏💕.</p>
+
+    <p>Besos y abrazos 😘🤗. El #23 siempre será mi fecha bonita. 🤍</p>
+
+    <p class="firma">Con todo mi corazón, tu gordito ❤️</p>
+  </div>
+
+  <!-- ============ FOTOS ============
+       ✏️ Pon tus fotos en la carpeta "fotos" con estos nombres:
+       foto1.jpg, foto2.jpg, foto3.jpg ...
+       Cambia el texto de cada <span> por lo que quieras que diga abajo de la foto.
+       Para agregar más, copia una línea y cambia el número. -->
+  <section class="seccion">
+    <h2>Lo que fuimos</h2>
+    <div class="galeria">
+      <figure class="polaroid" style="--r:-4deg"><img src="fotos/1.jpeg" alt=""><span>nuestro comienzo</span></figure>
+      <figure class="polaroid" style="--r:3deg"><img src="fotos/2.jpeg" alt=""><span>ese día</span></figure>
+      <figure class="polaroid" style="--r:-2deg"><img src="fotos/3.jpeg" alt=""><span>tu sonrisa</span></figure>
+      <figure class="polaroid" style="--r:5deg"><img src="fotos/4.jpeg" alt=""><span>siempre</span></figure>
+      <figure class="polaroid" style="--r:-3deg"><img src="fotos/5.jpeg" alt=""><span>nosotros</span></figure>
+      <figure class="polaroid" style="--r:2deg"><img src="fotos/6.jpeg" alt=""><span>gracias</span></figure>
+    </div>
+  </section>
+
+  <!-- ✏️ FRASE FINAL -->
+  <div class="final">
+    La distancia ganó esta vez,<br>
+    pero lo que sentí por ti fue de verdad.<br>
+    Cuídate mucho.
+    <div class="corazon">💔</div>
+  </div>
+</main>
+
+<div id="visor"><img alt=""></div>
+
+<!-- ============ MÚSICA ============
+     ✏️ Pon tu canción en la carpeta "musica" con el nombre: cancion.mp3 -->
+<audio id="audio" src="musica/cancion.mp3" loop preload="auto"></audio>
+<button id="musica" title="Música">♫</button>
+
+<script>
+  /* ---------- cielo con estrellas y pétalos ---------- */
+  const c = document.getElementById('cielo'), ctx = c.getContext('2d');
+  let W, H, estrellas = [], petalos = [];
+  function medir(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+  medir(); addEventListener('resize', medir);
+  for(let i=0;i<120;i++) estrellas.push({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.2,f:Math.random()*Math.PI*2});
+  for(let i=0;i<22;i++) petalos.push(nuevoPetalo(true));
+  function nuevoPetalo(inicio){
+    return {x:Math.random()*innerWidth, y:inicio?Math.random()*innerHeight:-20,
+            v:.3+Math.random()*.7, s:4+Math.random()*6, a:Math.random()*6, g:(Math.random()-.5)*.02};
+  }
+  function dibujar(t){
+    ctx.clearRect(0,0,W,H);
+    for(const e of estrellas){
+      ctx.globalAlpha = .4 + .6*Math.abs(Math.sin(t/1500+e.f));
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(e.x*W,e.y*H,e.r,0,7); ctx.fill();
+    }
+    ctx.globalAlpha = .55;
+    petalos.forEach((p,i)=>{
+      p.y += p.v; p.x += Math.sin(t/1000+i)*.4; p.a += p.g;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a);
+      ctx.fillStyle = '#e8a0b4'; ctx.beginPath(); ctx.ellipse(0,0,p.s,p.s/2,0,0,7); ctx.fill(); ctx.restore();
+      if(p.y > H+20) petalos[i] = nuevoPetalo(false);
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(dibujar);
+  }
+  requestAnimationFrame(dibujar);
+
+  /* ---------- abrir el sobre ---------- */
+  const audio = document.getElementById('audio'), btn = document.getElementById('musica');
+  btn.style.display = 'block';
+  let subiendo = false;
+  function sonar(){
+    if(!audio.paused) return;
+    if(!subiendo) audio.volume = 0;
+    audio.play().then(()=>{
+      btn.classList.add('girando');
+      if(subiendo) return; subiendo = true;
+      const sube = setInterval(()=>{ audio.volume = Math.min(.7, audio.volume+.03); if(audio.volume>=.7) clearInterval(sube); },120);
+    }).catch(()=>{});
+  }
+  // intenta sonar apenas abre la página
+  sonar();
+  // si el navegador lo bloquea, suena al primer toque en cualquier parte
+  const primerToque = (e)=>{ if(e.target !== btn) sonar(); ['click','touchstart','keydown'].forEach(ev=>removeEventListener(ev, primerToque)); };
+  ['click','touchstart','keydown'].forEach(ev=>addEventListener(ev, primerToque, {passive:true}));
+
+  document.getElementById('sobre').addEventListener('click', ()=>{
+    document.getElementById('portada').classList.add('oculta');
+    document.getElementById('contenido').classList.add('visible');
+    sonar();
+  });
+  btn.addEventListener('click', ()=>{
+    if(audio.paused){ audio.play(); btn.classList.add('girando'); }
+    else { audio.pause(); btn.classList.remove('girando'); }
+  });
+  audio.addEventListener('error', ()=> btn.style.opacity = .35);
+
+  /* ---------- fotos: marco vacío si falta, y ver en grande ---------- */
+  const visor = document.getElementById('visor');
+  document.querySelectorAll('.polaroid img').forEach(img=>{
+    img.addEventListener('error', ()=> img.parentElement.classList.add('vacia'));
+    img.parentElement.addEventListener('click', ()=>{
+      if(img.parentElement.classList.contains('vacia')) return;
+      visor.querySelector('img').src = img.src; visor.classList.add('abierto');
+    });
+  });
+  visor.addEventListener('click', ()=> visor.classList.remove('abierto'));
+</script>
+</body>
+</html>
